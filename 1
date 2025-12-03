@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SkyGate Accounts — Открыть зарубежный счёт онлайн</title>
+  <meta name="description" content="Оформление зарубежных счетов и доступ к международным онлайн-сервисам — онлайн, легально и быстро.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071023;
+      --accent:#1db7ff;
+      --accent-2:#2dd4bf;
+      --muted:#9aa6b2;
+      --card:#0f1724;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --max-width:1180px;
+      --glass-2: rgba(255,255,255,0.02);
+      color-scheme: dark;
+    }
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#031026 0%, #07122a 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .wrap{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      justify-content:space-between;
+      padding:16px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo-box{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 18px rgba(45,212,191,0.12);
+      flex-shrink:0;
+    }
+    .logo-text{font-weight:700;font-size:18px;letter-spacing:0.2px}
+    .descriptor{font-size:13px;color:var(--muted);margin-top:2px}
+
+    .header-right{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .contact-phone{
+      background:var(--glass);
+      padding:10px 14px;border-radius:10px;font-weight:600;
+      display:flex;flex-direction:column;text-align:right;
+    }
+    .phone-top{font-size:15px}
+    .phone-sub{font-size:12px;color:var(--muted)}
+
+    /* Hero */
+    .hero{
+      margin-top:18px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      overflow:hidden;
+      display:flex;
+      min-height:520px;
+      align-items:stretch;
+      gap:0;
+    }
+
+    /* Split: left (past), right (future) */
+    .hero-left, .hero-right{
+      flex:1;
+      padding:40px;
+      position:relative;
+      display:flex;flex-direction:column;
+      justify-content:center;
+    }
+    .hero-left{
+      background:
+        linear-gradient(180deg, rgba(4,13,24,0.6), rgba(3,8,16,0.8)),
+        url('') center/cover no-repeat;
+      min-width:320px;
+    }
+    .hero-right{
+      background:
+        linear-gradient(180deg, rgba(6,17,27,0.35), rgba(2,6,12,0.6)),
+        url('') center/cover no-repeat;
+      min-width:320px;
+    }
+
+    /* Top emotional area */
+    .hero-top{
+      display:flex;gap:24px;align-items:flex-start;justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .hero-title{
+      font-size:28px;font-weight:800;line-height:1.05;
+      max-width:640px;
+    }
+    .hero-sub{color:var(--muted);margin-top:10px;font-size:15px}
+
+    /* Offer card over image (overlay) */
+    .offer-card{
+      position:absolute;
+      right:40px;
+      top:36%;
+      transform:translateY(-20%);
+      background:linear-gradient(135deg, rgba(13,29,43,0.85), rgba(9,19,32,0.75));
+      border-radius:14px;
+      padding:22px;
+      width:460px;
+      box-shadow:0 12px 40px rgba(3,9,20,0.6);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .offer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .offer-tag{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:6px 10px;border-radius:8px;font-weight:700;color:#031026}
+    .offer-h{font-weight:800;font-size:18px;margin:0}
+    .offer-sub{color:var(--muted);font-size:13px;margin-top:8px}
+
+    .odc-row{display:flex;gap:12px;align-items:center;margin-top:14px}
+    .deadline{font-weight:700;padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:10px}
+    .cta-btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border:none;color:#031026;padding:12px 18px;font-weight:800;border-radius:10px;cursor:pointer;
+      box-shadow:0 8px 24px rgba(29,183,255,0.12);
+    }
+
+    /* Left small rational box */
+    .left-cta{
+      background:var(--glass-2);padding:14px;border-radius:12px;margin-top:20px;border:1px solid rgba(255,255,255,0.02);
+      color:var(--muted);
+    }
+
+    /* Features / cards */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .card h4{margin:0 0 8px 0}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Pricing */
+    .pricing{display:flex;gap:14px;margin-top:30px}
+    .price-card{
+      background:linear-gradient(180deg, rgba(2,10,18,0.6), rgba(3,8,16,0.65));
+      padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);flex:1;
+    }
+    .price-title{font-weight:700;font-size:16px}
+    .price-value{font-weight:800;font-size:26px;margin-top:8px}
+    .price-list{margin-top:12px;color:var(--muted);font-size:14px}
+    .price-cta{margin-top:14px}
+
+    /* Cases */
+    .cases{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+    .case{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+
+    /* FAQ */
+    .faq{margin-top:22px}
+    .faq-item{background:var(--glass);padding:12px;border-radius:10px;margin-bottom:8px;cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+    .faq-question{display:flex;justify-content:space-between;align-items:center}
+    .faq-answer{margin-top:10px;color:var(--muted);display:none}
+
+    /* Footer */
+    footer{margin-top:36px;padding:24px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+    /* Forms */
+    .form{
+      display:flex;flex-direction:column;gap:10px;margin-top:14px;
+    }
+    input[type="text"],input[type="email"],select,textarea{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit;
+      outline:none;font-size:14px;
+    }
+    input::placeholder{color:rgba(230,238,246,0.35)}
+    .form-submit{background:var(--accent);color:#031026;padding:12px;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{flex-direction:column;min-height:unset}
+      .offer-card{position:static;transform:none;width:auto;margin:18px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .pricing{flex-direction:column}
+      .logo-text{display:none}
+      .hero-title{font-size:24px}
+    }
+    @media (max-width:560px){
+      .features{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+    <header aria-label="Шапка сайта">
+      <div class="brand" role="banner">
+        <div class="logo-box" aria-hidden="true" id="svgLogoContainer">
+          <!-- SVG logo will be inserted here by JS -->
+        </div>
+        <div>
+          <div class="logo-text">SkyGate Accounts</div>
+          <div class="descriptor">Оформление зарубежных счетов и подключение к международным сервисам</div>
+        </div>
+      </div>
+
+      <div class="header-right" role="navigation" aria-label="Контакты">
+        <div class="contact-phone" aria-hidden="false">
+          <div class="phone-top">+7 (495) 123-45-67</div>
+          <div class="phone-sub">Онлайн-офис • Быстрая поддержка</div>
+        </div>
+        <button class="cta-btn" onclick="scrollToSection('#contact')">Получить доступ</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" role="region" aria-label="Первый экран">
+      <aside class="hero-left" aria-hidden="false">
+        <div class="hero-top">
+          <div>
+            <div style="font-size:13px;color:var(--accent);font-weight:700">SkyGate — ваш портал</div>
+            <h1 class="hero-title">Откройте зарубежный счёт и получите доступ к международным онлайн-сервисам за <span style="color:var(--accent);">24 часа</span></h1>
+            <p class="hero-sub">Без поездок, без лишней бюрократии. Мы делаем всё под ключ: счёт, верификации, подключение сервисов.</p>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px;color:var(--muted)">Начните сейчас</div>
+            <div style="font-weight:800;font-size:20px;margin-top:6px">+7 (495) 123-45-67</div>
+            <div style="color:var(--muted);font-size:12px;margin-top:6px">Онлайн-помощь 7 дней в неделю</div>
+          </div>
+        </div>
+
+        <div class="left-cta" aria-hidden="false">
+          <strong>Проблемы сейчас</strong>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Сложные верификации</li>
+            <li>Отклонения платёжных систем</li>
+            <li>Необходимость выезда за границу</li>
+          </ul>
+        </div>
+
+        <div class="features" aria-hidden="true">
+          <div class="card">
+            <h4>24 часа до результата</h4>
+            <p class="muted">Типовой сценарий оформления и активации за 1 день.</p>
+          </div>
+          <div class="card">
+            <h4>Легальные решения</h4>
+            <p class="muted">Официальные финтех-инструменты и прозрачные схемы.</p>
+          </div>
+          <div class="card">
+            <h4>Поддержка 7/7</h4>
+            <p class="muted">Аккаунт-менеджер и помощь до результата.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="hero-right" role="main" aria-label="Оффер и действие">
+        <!-- Background image placeholder: заменить на реальное изображение -->
+        <div style="position:absolute;inset:0;background-image:linear-gradient(90deg, rgba(3,8,20,0.2), rgba(0,0,0,0.15));pointer-events:none"></div>
+
+        <!-- Offer Card (ODC) -->
+        <div class="offer-card" role="region" aria-label="Специальное предложение">
+          <div class="offer-top">
+            <div>
+              <div class="offer-tag">Скидка 20%</div>
+              <h3 class="offer-h">Оформление зарубежного счёта + подключение сервиса</h3>
+              <div class="offer-sub">Полный пакет: счёт, реквизиты, KYC, подключение Stripe/PayPal/Wise</div>
+            </div>
+            <div style="text-align:right">
+              <div class="muted" style="font-size:12px">Цена по акции</div>
+              <div style="font-weight:800;font-size:18px;margin-top:6px">от 29 900 ₽</div>
+            </div>
+          </div>
+
+          <div class="odc-row" style="justify-content:space-between;align-items:center">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="deadline" id="countdown" aria-live="polite">—:—:—:—</div>
+              <div class="muted" style="font-size:13px">до окончания акции</div>
+            </div>
+            <div style="display:flex;gap:12px">
+              <button class="cta-btn" onclick="scrollToSection('#contact')">Получить доступ</button>
+            </div>
+          </div>
+
+          <div class="muted" style="margin-top:10px;font-size:13px">Осталось мест: <strong style="color:var(--accent)">ограничено</strong>. Предложение временное.</div>
+        </div>
+
+        <!-- Right-bottom rational area: форма быстрого запроса -->
+        <div style="position:absolute;left:40px;bottom:36px;background:rgba(3,8,14,0.6);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);width:360px">
+          <div style="font-weight:800">Быстрая заявка</div>
+          <div class="muted" style="font-size:13px;margin-top:6px">Оставьте контакты — менеджер свяжется в течение часа</div>
+
+          <form id="quickForm" class="form" onsubmit="return handleQuickForm(event)" aria-label="Форма быстрой заявки">
+            <input name="name" id="qName" type="text" placeholder="Имя и фамилия" required />
+            <input name="email" id="qEmail" type="email" placeholder="Email" required />
+            <select name="service" id="qService" required>
+              <option value="">Выберите услугу</option>
+              <option>Открытие счёта (EU)</option>
+              <option>Подключение Stripe</option>
+              <option>Подключение PayPal</option>
+              <option>Другие сервисы</option>
+            </select>
+            <button class="form-submit" type="submit">Отправить заявку</button>
+            <div id="qMsg" class="muted" style="font-size:13px;display:none;margin-top:8px"></div>
+          </form>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- Pricing -->
+    <section aria-label="Тарифы" style="margin-top:26px">
+      <h2 style="margin:0 0 10px 0">Тарифы</h2>
+      <p class="muted">Выберите подходящий уровень — от консультации до полного сопровождения.</p>
+
+      <div class="pricing">
+        <div class="price-card">
+          <div class="price-title">BASIC</div>
+          <div class="price-value">14 900 ₽</div>
+          <div class="price-list">
+            <ul>
+              <li>Консультация и подбор варианта</li>
+              <li>Подготовка пакета документов</li>
+              <li>Инструкции для самостоятельного оформления</li>
+            </ul>
+          </div>
+          <div class="price-cta">
+            <button class="cta-btn" onclick="selectTariff('BASIC')">Выбрать BASIC</button>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-title">PRO</div>
+          <div class="price-value">29 900 ₽</div>
+          <div class="price-list">
+            <ul>
+              <li>Полное оформление счёта</li>
+              <li>Подключение одного сервиса</li>
+              <li>Поддержка 7 дней</li>
+            </ul>
+          </div>
+          <div class="price-cta">
+            <button class="cta-btn" onclick="selectTariff('PRO')">Выбрать PRO</button>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="price-title">BUSINESS</div>
+          <div class="price-value">59 900 ₽</div>
+          <div class="price-list">
+            <ul>
+              <li>Подключение нескольких сервисов</li>
+              <li>Личный менеджер</li>
+              <li>Сопровождение 30 дней</li>
+            </ul>
+          </div>
+          <div class="price-cta">
+            <button class="cta-btn" onclick="selectTariff('BUSINESS')">Выбрать BUSINESS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section aria-label="Кейсы" style="margin-top:26px">
+      <h2>Кейсы</h2>
+      <div class="cases">
+        <div class="case">
+          <strong>«Stripe заработал за два дня»</strong>
+          <div class="muted">Подключили Stripe для IT-компании, настроили вебхуки и приём платежей.</div>
+        </div>
+        <div class="case">
+          <strong>«Оформили зарубежный счёт без поездки»</strong>
+          <div class="muted">Фрилансер получил IBAN и начал принимать платежи из ЕС.</div>
+        </div>
+        <div class="case">
+          <strong>«Доступ к PayPal для бизнеса»</strong>
+          <div class="muted">Подключили PayPal и аккаунт продавца для выхода на международный маркетплейс.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section aria-label="FAQ" style="margin-top:26px">
+      <h2>Вопросы и ответы</h2>
+      <div class="faq" id="faq">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <div>Нужно ли ехать за границу для открытия счёта?</div>
+            <div>+</div>
+          </div>
+          <div class="faq-answer">Нет. Мы работаем полностью удалённо и используем легальные финтех-решения, которые позволяют открыть счёт онлайн.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <div>Это легально?</div>
+            <div>+</div>
+          </div>
+          <div class="faq-answer">Да. Мы используем официальные зарубежные платформы и соблюдаем правила KYC/AML.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <div>Сколько времени занимает процесс?</div>
+            <div>+</div>
+          </div>
+          <div class="faq-answer">Обычно от 24 до 72 часов в типовом сценарии; точные сроки зависят от выбранной юрисдикции и сервиса.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Form -->
+    <section id="contact" aria-label="Контакты и форма" style="margin-top:30px">
+      <h2>Оставьте заявку</h2>
+      <p class="muted">Менеджер свяжется с вами для уточнения деталей и подбора лучшего решения.</p>
+
+      <form id="mainForm" class="form" onsubmit="return handleMainForm(event)" aria-label="Форма заявки">
+        <input name="fullname" id="fullname" type="text" placeholder="Имя и фамилия" required />
+        <input name="phone" id="phone" type="text" placeholder="Телефон" required />
+        <input name="email" id="email" type="email" placeholder="Email" required />
+        <select name="tariff" id="tariff">
+          <option value="">Выберите тариф (рекомендуем PRO)</option>
+          <option value="BASIC">BASIC</option>
+          <option value="PRO">PRO</option>
+          <option value="BUSINESS">BUSINESS</option>
+        </select>
+        <textarea name="comment" id="comment" placeholder="Комментарий (задача, сервис, желаемая юрисдикция)" rows="4"></textarea>
+        <button class="form-submit" type="submit">Отправить заявку</button>
+        <div id="mainMsg" class="muted" style="display:none;margin-top:8px"></div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-row">
+        <div class="muted">© <span id="year"></span> SkyGate Accounts — все права защищены</div>
+        <div class="muted">Контакты: +7 (495) 123-45-67 • support@skygate.example</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ---- UTILS ----
+    function scrollToSection(sel){
+      const el = document.querySelector(sel);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // ---- Logo SVG Generator (simple) ----
+    // Можно менять параметры, генерировать вариации и сохранять SVG
+    function createSvgLogo(options = {}) {
+      const w = options.width || 56;
+      const h = options.height || 56;
+      const bg1 = options.bg1 || '#1db7ff';
+      const bg2 = options.bg2 || '#2dd4bf';
+      const text = options.text || 'SG';
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="SkyGate logo">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="${bg1}"/>
+              <stop offset="1" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect rx="12" width="${w}" height="${h}" fill="url(#g1)"/>
+          <g transform="translate(${w*0.14}, ${h*0.15})" fill="#031026" font-family="Inter, Arial" font-weight="800">
+            <text x="0" y="${h*0.6}" font-size="${Math.round(h*0.5)}">${text}</text>
+          </g>
+        </svg>`;
+      return svg;
+    }
+    document.getElementById('svgLogoContainer').innerHTML = createSvgLogo({text:'SG'});
+
+    // ---- Countdown timer for deadline (14 days from load) ----
+    (function startCountdown(){
+      const end = new Date(Date.now() + 14*24*60*60*1000); // 14 days from now
+      function update(){
+        const now = new Date();
+        let diff = Math.max(0, end - now);
+        const days = Math.floor(diff / (24*60*60*1000)); diff -= days*24*60*60*1000;
+        const hours = Math.floor(diff / (60*60*1000)); diff -= hours*60*60*1000;
+        const mins = Math.floor(diff / (60*1000)); diff -= mins*60*1000;
+        const secs = Math.floor(diff / 1000);
+        const pad = n => String(n).padStart(2,'0');
+        document.getElementById('countdown').textContent = `${pad(days)}д ${pad(hours)}ч ${pad(mins)}м ${pad(secs)}с`;
+        if(end - now <= 0){ clearInterval(timerInterval); document.getElementById('countdown').textContent = 'Акция окончена'; }
+      }
+      update();
+      const timerInterval = setInterval(update, 1000);
+    })();
+
+    // ---- Form handling (front-end only) ----
+    function handleQuickForm(ev){
+      ev.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const email = document.getElementById('qEmail').value.trim();
+      const service = document.getElementById('qService').value;
+      const msg = document.getElementById('qMsg');
+      if(!name||!email||!service){
+        msg.style.display='block'; msg.textContent = 'Пожалуйста, заполните все поля';
+        return false;
+      }
+      // Simulate sending
+      msg.style.display='block'; msg.textContent = 'Заявка отправлена. Менеджер свяжется в течение часа.';
+      ev.target.reset();
+      return false;
+    }
+
+    function handleMainForm(ev){
+      ev.preventDefault();
+      const fullname = document.getElementById('fullname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msgBox = document.getElementById('mainMsg');
+      if(!fullname||!phone||!email){
+        msgBox.style.display='block'; msgBox.textContent = 'Пожалуйста, укажите имя, телефон и email.';
+        return false;
+      }
+      // Basic phone validation
+      const phoneDigits = phone.replace(/\D/g,'');
+      if(phoneDigits.length < 7){
+        msgBox.style.display='block'; msgBox.textContent = 'Проверьте номер телефона.';
+        return false;
+      }
+      // Simulate success
+      msgBox.style.display='block'; msgBox.textContent = 'Спасибо! Заявка принята. Менеджер свяжется в ближайшее время.';
+      ev.target.reset();
+      return false;
+    }
+
+    // ---- Tariff selection shortcut ----
+    function selectTariff(tariff){
+      // Scroll and preselect tariff in form
+      scrollToSection('#contact');
+      setTimeout(()=> {
+        const sel = document.getElementById('tariff');
+        if(sel) sel.value = tariff;
+      }, 450);
+    }
+
+    // ---- FAQ toggle ----
+    function toggleFaq(el){
+      const ans = el.querySelector('.faq-answer');
+      const open = ans.style.display === 'block';
+      // close others
+      document.querySelectorAll('.faq-answer').forEach(a=>a.style.display='none');
+      document.querySelectorAll('.faq-item').forEach(i=>{
+        i.querySelector('.faq-question div:last-child').textContent = '+';
+      });
+      if(!open){ ans.style.display='block'; el.querySelector('.faq-question div:last-child').textContent = '-'; }
+    }
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility: add enter-key activation for FAQ items
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      item.tabIndex = 0;
+      item.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') toggleFaq(item) });
+    });
+
+    // Notes: replace hero-right and hero-left background-image urls with real images:
+    // document.querySelector('.hero-left').style.backgroundImage = "url('path/to/your-left.jpg')";
+    // document.querySelector('.hero-right').style.backgroundImage = "url('path/to/your-right.jpg')";
+  </script>
+</body>
+</html>
